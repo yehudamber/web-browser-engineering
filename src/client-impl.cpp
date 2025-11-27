@@ -49,7 +49,7 @@ auto parseNetworkUrl(const std::string& scheme, std::string_view url)
         path = url.substr(endOfHost);
     }
 
-    auto port = scheme == HttpScheme ? "443"sv : "80"sv;
+    auto port = scheme == HttpScheme ? "80"sv : "443"sv;
     if (auto portSeparator = host.find(':'); portSeparator != std::string_view::npos)
     {
         if (portSeparator + 1 < host.length())
