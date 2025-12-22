@@ -1,8 +1,4 @@
-#include <cstdio>
-#include <exception>
-#include <print>
-#include <string_view>
-
+import std;
 import Client;
 import Display;
 
@@ -17,11 +13,11 @@ try
 }
 catch (const std::exception& exception)
 {
-    std::println(stderr, "Uncaught exception: {}", exception.what());
+    std::println(std::cerr, "Uncaught exception: {}", exception.what());
     return -1;
 }
 catch (...)
 {
-    std::println(stderr, "Uncaught unknown exception");
+    std::println(std::cerr, "Uncaught unknown exception");
     return -1;
 }

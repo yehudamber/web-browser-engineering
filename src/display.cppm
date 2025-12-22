@@ -1,9 +1,6 @@
-module;
-
-#include <cstdio>
-#include <string_view>
-
 export module Display;
+
+import std;
 
 export void display(const std::string_view& content)
 {
