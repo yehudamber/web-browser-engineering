@@ -8,7 +8,8 @@ import Display;
 
 using namespace std::literals;
 
-int main(int argc, char** argv) try
+int main(int argc, char** argv)
+try
 {
     static constexpr auto defaultUrl = "file://" RESOURCE_DIR "/example.html"sv;
     Client client(argc > 1 ? argv[1] : defaultUrl);

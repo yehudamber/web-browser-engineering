@@ -64,7 +64,7 @@ auto parseNetworkUrl(const std::string& scheme, std::string_view url)
         throw std::invalid_argument("Client: URL must have a host");
     }
 
-    return NetworkUrlData{.m_host{host}, .m_port{port}, .m_path{path}};
+    return NetworkUrlData{ .m_host{ host }, .m_port{ port }, .m_path{ path } };
 }
 
 auto parseFileUrl(std::string_view url)
@@ -81,7 +81,7 @@ auto parseFileUrl(std::string_view url)
     {
         throw std::invalid_argument("Client: 'file' URL path must be absolute");
     }
-    return FileUrlData{.m_path{url}};
+    return FileUrlData{ .m_path{ url } };
 }
 
 auto parseDataUrl(std::string_view url)
@@ -95,7 +95,8 @@ auto parseDataUrl(std::string_view url)
     {
         throw std::invalid_argument("Client: 'data' URL must have a content");
     }
-    return DataUrlData{.m_type{url.substr(0, endOfType)}, .m_content{url.substr(endOfType + 1)}};
+    return DataUrlData{ .m_type{ url.substr(0, endOfType) },
+                        .m_content{ url.substr(endOfType + 1) } };
 }
 
 Client::Client(std::string_view url)
@@ -121,7 +122,8 @@ Client::Client(std::string_view url)
     }
     else
     {
-        throw std::invalid_argument(std::format("Client: Unsupported URL scheme: \"{}\"", m_scheme));
+        throw std::invalid_argument(
+            std::format("Client: Unsupported URL scheme: \"{}\"", m_scheme));
     }
 }
 
@@ -135,8 +137,7 @@ auto loadFile(const FileUrlData& data)
     return std::string(std::istreambuf_iterator(&file), {});
 }
 
-template <typename Socket>
-auto httpLoad(Socket& socket, const NetworkUrlData& data)
+template <typename Socket> auto httpLoad(Socket& socket, const NetworkUrlData& data)
 {
     asio::streambuf request;
     std::format_to(std::ostreambuf_iterator(&request),
@@ -175,7 +176,8 @@ auto httpLoad(Socket& socket, const NetworkUrlData& data)
     }
     if (headers.contains("transfer-encoding"s) || headers.contains("content-encoding"s))
     {
-        throw std::runtime_error("Client: chunked transfer encoding or content encoding are not supported");
+        throw std::runtime_error(
+            "Client: chunked transfer encoding or content encoding are not supported");
     }
     auto content = std::string(std::istreambuf_iterator(&response), {});
     boost::algorithm::replace_all(content, "\r\n", "\n");

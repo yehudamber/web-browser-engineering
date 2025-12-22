@@ -24,8 +24,7 @@ struct DataUrlData
     std::string m_content;
 };
 
-export
-class Client
+export class Client
 {
 public:
     explicit Client(std::string_view url);
