@@ -9,6 +9,14 @@ set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_MODULE_STD ON)
 
+include(CTest)
 include(cmake/warnings.cmake)
 
 add_subdirectory(src)
+
+if (BUILD_TESTING)
+    set(BOOST_UT_DISABLE_MODULE OFF)
+    add_subdirectory(external/boost.ut)
+
+    add_subdirectory(tests)
+endif()
