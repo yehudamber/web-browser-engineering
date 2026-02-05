@@ -12,6 +12,7 @@ set(CMAKE_CXX_MODULE_STD ON)
 include(CTest)
 include(cmake/warnings.cmake)
 
+add_subdirectory(libs)
 add_subdirectory(src)
 
 if (BUILD_TESTING)
